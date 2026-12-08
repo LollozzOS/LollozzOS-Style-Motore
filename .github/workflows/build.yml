@@ -2,7 +2,10 @@ name: build
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-2022
@@ -18,11 +21,30 @@ jobs:
         run: msbuild src\windhawk\windhawk.sln /m /t:engine /p:Configuration=Release /p:Platform=Win32
       - name: Motore (64 bit)
         run: msbuild src\windhawk\windhawk.sln /m /t:engine /p:Configuration=Release /p:Platform=x64
+      - name: Pacchetto
+        shell: cmd
+        run: |
+          mkdir pacchetto\Motore\Engine\1.7.3\32 pacchetto\Motore\Engine\1.7.3\64
+          copy /y "src\windhawk\Release\LollozzOS Style Motore.exe" pacchetto\Motore\ || exit /b 1
+          copy /y src\windhawk\Release\32\windhawk.dll pacchetto\Motore\Engine\1.7.3\32\ || exit /b 1
+          copy /y src\windhawk\Release\32\windhawk.lib pacchetto\Motore\Engine\1.7.3\32\ || exit /b 1
+          copy /y src\windhawk\Release\64\windhawk.dll pacchetto\Motore\Engine\1.7.3\64\ || exit /b 1
+          copy /y src\windhawk\Release\64\windhawk.lib pacchetto\Motore\Engine\1.7.3\64\ || exit /b 1
+          copy /y LICENSE pacchetto\Motore\LICENSE.txt
+          copy /y README.md pacchetto\Motore\
+          copy /y MODIFICHE.md pacchetto\Motore\
+          cd pacchetto
+          tar -a -c -f ..\LollozzOS-Style-Motore.zip Motore || exit /b 1
+          cd ..
+          certutil -hashfile LollozzOS-Style-Motore.zip SHA256
       - uses: actions/upload-artifact@v4
         with:
           name: motore-release
-          path: |
-            src/windhawk/Release/**/*.exe
-            src/windhawk/Release/**/*.dll
-            src/windhawk/Release/**/*.lib
+          path: LollozzOS-Style-Motore.zip
           if-no-files-found: error
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: cmd
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "%GITHUB_REF_NAME%" LollozzOS-Style-Motore.zip --title "LollozzOS Style - Motore %GITHUB_REF_NAME%" --notes "Motore di LollozzOS Style, basato su Windhawk v1.7.3 di Ramen Software (GPL-3.0). Modifiche in MODIFICHE.md."
