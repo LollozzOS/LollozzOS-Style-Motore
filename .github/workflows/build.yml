@@ -1,0 +1,28 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - uses: NuGet/setup-nuget@v2
+      - name: Pacchetti NuGet
+        run: nuget restore src\windhawk\windhawk.sln
+      - name: Servizio (32 bit)
+        run: msbuild src\windhawk\windhawk.sln /m /t:app /p:Configuration=Release /p:Platform=Win32
+      - name: Motore (32 bit)
+        run: msbuild src\windhawk\windhawk.sln /m /t:engine /p:Configuration=Release /p:Platform=Win32
+      - name: Motore (64 bit)
+        run: msbuild src\windhawk\windhawk.sln /m /t:engine /p:Configuration=Release /p:Platform=x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motore-release
+          path: |
+            src/windhawk/Release/**/*.exe
+            src/windhawk/Release/**/*.dll
+            src/windhawk/Release/**/*.lib
+          if-no-files-found: error
