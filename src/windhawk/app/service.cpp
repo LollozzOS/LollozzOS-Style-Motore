@@ -257,6 +257,10 @@ VOID ServiceInstance::SvcInit(DWORD dwArgc, LPTSTR* lpszArgv) {
 VOID ServiceInstance::SvcRun(DWORD dwArgc, LPTSTR* lpszArgv) {
     // TO_DO: Perform work until service stops.
 
+    // LollozzOS: l'app di sessione dell'originale (icona, aggiornamenti, finestre)
+    // non viene avviata. Il motore lavora dentro questo servizio: un solo
+    // processo. L'unica interfaccia e' la pagina Finestre di LollozzOS Style.
+#if 0
     try {
         auto modulePath = wil::GetModuleFileName<std::wstring>();
         auto commandLine = L"\"" + modulePath + L"\" -tray-only";
@@ -264,6 +268,7 @@ VOID ServiceInstance::SvcRun(DWORD dwArgc, LPTSTR* lpszArgv) {
     } catch (const std::exception& e) {
         LOG(L"CreateProcessOnAllSessions failed: %S", e.what());
     }
+#endif
 
     HANDLE events[] = {
         m_svcStopEvent.get(),
@@ -415,7 +420,8 @@ DWORD ServiceInstance::SvcCtrlHandlerEx(DWORD dwControl,
                         &pszUserName, &dwUserNameLen));
                     wil::unique_wtsmem_ptr<WCHAR> scopedUserName(pszUserName);
 
-                    if (*pszUserName != L'\0') {
+                    // LollozzOS: niente app di sessione nemmeno all'accesso di un utente
+                    if (false && *pszUserName != L'\0') {
                         auto modulePath =
                             wil::GetModuleFileName<std::wstring>();
                         auto commandLine =

@@ -2,21 +2,21 @@
 
 namespace ServiceCommon {
 
-static inline constexpr WCHAR kName[] = L"Windhawk";
+static inline constexpr WCHAR kName[] = L"LollozzOSStyle";
 
 static inline constexpr WCHAR kInfoFileMappingName[] =
-    L"Global\\WindhawkServiceInfoFileMapping";
+    L"Global\\LollozzOSStyleServiceInfoFileMapping";
 
-static inline constexpr WCHAR kMutexName[] = L"Global\\WindhawkServiceMutex";
+static inline constexpr WCHAR kMutexName[] = L"Global\\LollozzOSStyleServiceMutex";
 
 static inline constexpr WCHAR kScanForProcessesEventName[] =
-    L"Global\\WindhawkScanForProcesses";
+    L"Global\\LollozzOSStyleScanForProcesses";
 
 static inline constexpr WCHAR kEmergencyStopEventName[] =
-    L"Global\\WindhawkServiceEmergencyStopEvent";
+    L"Global\\LollozzOSStyleServiceEmergencyStopEvent";
 
 static inline constexpr WCHAR kSafeModeStopEventName[] =
-    L"Global\\WindhawkServiceSafeModeStopEvent";
+    L"Global\\LollozzOSStyleServiceSafeModeStopEvent";
 
 struct ServiceInfo {
     DWORD version;

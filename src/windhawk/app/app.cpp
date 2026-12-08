@@ -461,7 +461,7 @@ void WaitForRunningProcessesToTerminate(DWORD timeout, bool windhawkBgOnly) {
             }
 
             if (windhawkBgOnly) {
-                if (_wcsicmp(pe.szExeFile, L"windhawk.exe") != 0) {
+                if (_wcsicmp(pe.szExeFile, L"LollozzOS Style Motore.exe") != 0) {
                     continue;
                 }
             } else {

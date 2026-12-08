@@ -44,7 +44,7 @@ int MakeName(WCHAR szPrivateNamespaceName[kPrivateNamespaceMaxLen + 1],
     static_assert(kPrivateNamespaceMaxLen + 1 ==
                   sizeof("WindhawkSession1234567890"));
     return swprintf_s(szPrivateNamespaceName, kPrivateNamespaceMaxLen + 1,
-                      L"WindhawkSession%u", dwSessionManagerProcessId);
+                      L"LollozzOSStyleSession%u", dwSessionManagerProcessId);
 }
 
 wil::unique_private_namespace_destroy Create(DWORD dwSessionManagerProcessId) {
