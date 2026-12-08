@@ -28,17 +28,17 @@ jobs:
       - name: Pacchetto
         shell: cmd
         run: |
-          mkdir pacchetto\Motore\Engine\1.7.3\32 pacchetto\Motore\Engine\1.7.3\64
-          copy /y "src\windhawk\Release\LollozzOS Style Motore.exe" pacchetto\Motore\ || exit /b 1
-          copy /y src\windhawk\Release\32\windhawk.dll pacchetto\Motore\Engine\1.7.3\32\ || exit /b 1
-          copy /y src\windhawk\Release\32\windhawk.lib pacchetto\Motore\Engine\1.7.3\32\ || exit /b 1
-          copy /y src\windhawk\Release\64\windhawk.dll pacchetto\Motore\Engine\1.7.3\64\ || exit /b 1
-          copy /y src\windhawk\Release\64\windhawk.lib pacchetto\Motore\Engine\1.7.3\64\ || exit /b 1
-          copy /y LICENSE pacchetto\Motore\LICENSE.txt
-          copy /y README.md pacchetto\Motore\
-          copy /y MODIFICHE.md pacchetto\Motore\
+          mkdir pacchetto\MotoreFinestre\Engine\1.7.3\32 pacchetto\MotoreFinestre\Engine\1.7.3\64
+          copy /y "src\windhawk\Release\LollozzOS Style Finestre.exe" pacchetto\MotoreFinestre\ || exit /b 1
+          copy /y src\windhawk\Release\32\windhawk.dll pacchetto\MotoreFinestre\Engine\1.7.3\32\ || exit /b 1
+          copy /y src\windhawk\Release\32\windhawk.lib pacchetto\MotoreFinestre\Engine\1.7.3\32\ || exit /b 1
+          copy /y src\windhawk\Release\64\windhawk.dll pacchetto\MotoreFinestre\Engine\1.7.3\64\ || exit /b 1
+          copy /y src\windhawk\Release\64\windhawk.lib pacchetto\MotoreFinestre\Engine\1.7.3\64\ || exit /b 1
+          copy /y LICENSE pacchetto\MotoreFinestre\LICENSE.txt
+          copy /y README.md pacchetto\MotoreFinestre\
+          copy /y MODIFICHE.md pacchetto\MotoreFinestre\
           cd pacchetto
-          tar -a -c -f ..\LollozzOS-Style-Motore.zip Motore || exit /b 1
+          tar -a -c -f ..\LollozzOS-Style-Motore.zip MotoreFinestre || exit /b 1
           cd ..
           certutil -hashfile LollozzOS-Style-Motore.zip SHA256
       - uses: actions/upload-artifact@v4
