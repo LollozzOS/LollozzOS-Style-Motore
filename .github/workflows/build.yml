@@ -2,8 +2,12 @@ name: build
 on:
   push:
     branches: [main]
-    tags: ['v*']
   workflow_dispatch:
+    inputs:
+      versione:
+        description: "Se indicata (es. v1.7.3-lz1) pubblica anche la release con questo nome"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -43,8 +47,9 @@ jobs:
           path: LollozzOS-Style-Motore.zip
           if-no-files-found: error
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'workflow_dispatch' && inputs.versione != ''
         shell: cmd
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "%GITHUB_REF_NAME%" LollozzOS-Style-Motore.zip --title "LollozzOS Style - Motore %GITHUB_REF_NAME%" --notes "Motore di LollozzOS Style, basato su Windhawk v1.7.3 di Ramen Software (GPL-3.0). Modifiche in MODIFICHE.md."
+          VERSIONE: ${{ inputs.versione }}
+        run: gh release create "%VERSIONE%" LollozzOS-Style-Motore.zip --target "%GITHUB_SHA%" --title "LollozzOS Style - Motore %VERSIONE%" --notes "Motore di LollozzOS Style, basato su Windhawk v1.7.3 di Ramen Software (GPL-3.0). Modifiche in MODIFICHE.md."
